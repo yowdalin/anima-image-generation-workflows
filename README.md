@@ -41,9 +41,9 @@ Image generation workflows for the [Anima](https://huggingface.co/circlestone-la
 
 Each model has its own license; see its Hugging Face page (Anima: [LICENSE.md](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md)).
 
-### Quick-start shortcut (macOS, zsh)
+### Quick Start shortcut (macOS, zsh)
 
-Add this to `~/.zshrc`, then type `comfy` in a new terminal tab to start ComfyUI and open it in the browser:
+Add this to `~/.zshrc`, then whenever you type `comfy` in a new terminal tab it'll automatically start up ComfyUI and open it in the browser:
 
 ```bash
 alias comfy="cd ~/ComfyUI && .venv/bin/python main.py --auto-launch"
