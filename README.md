@@ -1,4 +1,4 @@
-# Anima ComfyUI Workflows
+# Anima Image Generation Workflows
 
 ![The Pose + Auto-tag workflow in ComfyUI: pose from image 1, look from image 2, finished image on the right](workflows/screenshot-pose-autotag.webp)
 
