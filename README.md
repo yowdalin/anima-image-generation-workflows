@@ -6,7 +6,7 @@ Image generation workflows for the [Anima](https://huggingface.co/circlestone-la
 
 | Workflow | What it does |
 |---|---|
-| `Anima - Pose + Auto-tag.json` | Main Workflow: Allows you to generate a character in any pose you want: pose from image 1, and characteristics from image 2 are combined with your own prompt into a final prompt (can be edited with a switch): final prompt + pose = generated image|
+| `Anima - Pose + Auto-tag.json` | Main Workflow: Allows you to generate a character in any pose you want: pose from image 1, and characteristics from image 2 are combined with your own prompt into a final prompt (can be edited with a switch): final prompt + pose = generated image!|
 | `Anima Turbo.json` | Generates an image based on text |
 | `Anima Turbo - Image to Image.json` | Generates an image based on the sample image you give it|
 | `Anima Turbo - Batch Image to Image.json` | Multiple image input, for every image in `ComfyUI/input/img2img_batch/` |
