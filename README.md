@@ -6,11 +6,11 @@ ComfyUI workflows for the [Anima](https://huggingface.co/circlestone-labs/Anima)
 
 | Workflow | What it does |
 |---|---|
+| `Anima - Pose + Auto-tag.json` | Main Workflow: Allows you to generate a character in any pose you want: pose from image 1, characteristics from image 2 are combined with your own prompt into a final prompt (can be edited with a switch), final prompt + pose = generated image|
 | `Anima Turbo.json` | Generates an image based on text |
 | `Anima Turbo - Image to Image.json` | Generates an image based on the sample image you give it|
 | `Anima Turbo - Batch Image to Image.json` | Multiple image input, for every image in `ComfyUI/input/img2img_batch/` |
 | `Anima - Pose + Character.json` | Copies the pose from an image (SDPose, then Anima LLLite pose control); you describe the character in the prompt |
-| `Anima - Pose + Auto-tag.json` | Main Workflow: Allows you to generate a character in any pose you want: Pose from image 1; character, outfit and style from image 2, read automatically by the WD14 tagger. Shows the final prompt, and lets you edit it with a switch |
 
 ## Setup
 
