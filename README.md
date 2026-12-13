@@ -51,6 +51,5 @@ alias comfy="cd ~/ComfyUI && .venv/bin/python main.py --auto-launch"
 
 - **Pose control only works when the prompt also describes the pose** (e.g. "standing on one leg, arms stretched out"). The Auto-tag workflow does this for you by keeping the pose tags it finds in image 1.
 - **Edit the final prompt (Auto-tag):** run once, copy the text from *Final prompt*, paste it into *Your edited prompt*, change it, turn on *Use my edited prompt?*, and run again. To see the prompt without making an image, select the *Final prompt* node and use the play button ("Execute to selected output nodes").
-- Only use photos of real people with their permission.
 
 `example-inputs/` holds AI-generated test images, so every workflow runs right away.
