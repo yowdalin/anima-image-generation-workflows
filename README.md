@@ -1,5 +1,7 @@
 # Anima ComfyUI Workflows
 
+![The Pose + Auto-tag workflow in ComfyUI: pose from image 1, look from image 2, finished image on the right](docs/pose-autotag-workflow.webp)
+
 ComfyUI workflows for the [Anima](https://huggingface.co/circlestone-labs/Anima) anime image model, set up on a Mac (Apple Silicon, M4, 24 GB). Every workflow uses **Anima Base + the Turbo LoRA**, so images take 8 steps at CFG 1.
 
 | Workflow | What it does |
