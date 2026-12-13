@@ -25,6 +25,7 @@ Image generation workflows for the [Anima](https://huggingface.co/circlestone-la
    The tagger model (`wd-swinv2-tagger-v3`) downloads itself the first time it runs.
 4. Copy `workflows/*.json` to `ComfyUI/user/default/workflows/` and `example-inputs/*.png` to `ComfyUI/input/`.
 5. Start ComfyUI and open a workflow from the Workflows sidebar.
+(If too annoying to set up just have an LLM read this readme :)
 
 ### Models
 
