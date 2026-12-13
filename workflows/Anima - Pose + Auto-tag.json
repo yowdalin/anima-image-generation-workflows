@@ -1,0 +1,1589 @@
+{
+ "last_node_id": 51,
+ "last_link_id": 34,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-base-v1.0.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    160
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      14,
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "stable_diffusion",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    300
+   ],
+   "size": [
+    330,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    400
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "pose_example.png",
+    "image"
+   ],
+   "title": "Image 1: POSE"
+  },
+  {
+   "id": 21,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    40,
+    800
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      4,
+      11,
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.6,
+    16
+   ]
+  },
+  {
+   "id": 22,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    400,
+    636
+   ],
+   "size": [
+    330,
+    98
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": null
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 2,
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "sdpose_wholebody_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 23,
+   "type": "SDPoseKeypointExtractor",
+   "pos": [
+    400,
+    784
+   ],
+   "size": [
+    330,
+    118
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "keypoints",
+     "type": "POSE_KEYPOINT",
+     "slot_index": 0,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDPoseKeypointExtractor"
+   },
+   "widgets_values": [
+    16
+   ]
+  },
+  {
+   "id": 24,
+   "type": "SDPoseDrawKeypoints",
+   "pos": [
+    400,
+    952
+   ],
+   "size": [
+    330,
+    250
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "keypoints",
+     "type": "POSE_KEYPOINT",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      6,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDPoseDrawKeypoints"
+   },
+   "widgets_values": [
+    true,
+    true,
+    true,
+    true,
+    4,
+    2,
+    0.5,
+    true
+   ]
+  },
+  {
+   "id": 25,
+   "type": "PreviewImage",
+   "pos": [
+    780,
+    1120
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 6
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 26,
+   "type": "ModelPatchLoader",
+   "pos": [
+    400,
+    40
+   ],
+   "size": [
+    330,
+    58
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL_PATCH",
+     "type": "MODEL_PATCH",
+     "slot_index": 0,
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelPatchLoader"
+   },
+   "widgets_values": [
+    "anima-lllite-pose-1.safetensors"
+   ]
+  },
+  {
+   "id": 27,
+   "type": "AnimaLLLiteApply",
+   "pos": [
+    400,
+    148
+   ],
+   "size": [
+    330,
+    166
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 7
+    },
+    {
+     "name": "model_patch",
+     "type": "MODEL_PATCH",
+     "link": 8
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AnimaLLLiteApply"
+   },
+   "widgets_values": [
+    1.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": 28,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    400,
+    364
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "anima-turbo-lora-v0.2.safetensors",
+    1.0
+   ]
+  },
+  {
+   "id": 32,
+   "type": "GetImageSize",
+   "pos": [
+    400,
+    496
+   ],
+   "size": [
+    200,
+    90
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "slot_index": 2,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 34,
+   "type": "EmptyLatentImage",
+   "pos": [
+    780,
+    964
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 12,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 13,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    688,
+    912,
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1540,
+    1350
+   ],
+   "size": [
+    420,
+    88
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 14
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1540,
+    1488
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, artist name, watermark, signature, text"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "KSampler",
+   "pos": [
+    2020,
+    40
+   ],
+   "size": [
+    320,
+    262
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    5,
+    "randomize",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 8,
+   "type": "VAEDecode",
+   "pos": [
+    2380,
+    40
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    2380,
+    130
+   ],
+   "size": [
+    480,
+    640
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "anima_pose_autotag"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "Note",
+   "pos": [
+    2020,
+    340
+   ],
+   "size": [
+    320,
+    560
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "POSE + AUTO-TAG\n\n1. Image 1: POSE (left). A picture of the pose you want.\n2. Image 2: LOOK (bottom). The character, outfit or style you want.\n3. Press Run. About 45 s per image.\n\nHow it works: a tagger reads both images. From image 1 it keeps only pose words (standing on one leg, spread arms...). From image 2 it keeps everything except pose words. They are joined into the prompt; see 'Final prompt' to check what it wrote.\n\nEDIT THE PROMPT:\n1. Get the prompt without making an image: click the 'Final prompt' box, then the blue play button that appears above it. Takes about 2 seconds. Copy the text.\n2. Paste it into 'Your edited prompt' and change it.\n3. Turn the switch 'Use my edited prompt?' on, and Run.\nTurn it off to go back to automatic tags.\n\nTips:\n- Add your own words in 'Prompt start' (e.g. a background, or a pose the tagger missed).\n- Pose not right? Change the seed and run again.\n- Image 2 carries the look as tags, so exact faces and small details are not copied.\n- Only use photos of real people with their permission."
+   ]
+  },
+  {
+   "id": 40,
+   "type": "LoadImage",
+   "pos": [
+    1160,
+    40
+   ],
+   "size": [
+    340,
+    360
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      26
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "character_example.png",
+    "image"
+   ],
+   "title": "Image 2: LOOK (character, outfit, style)"
+  },
+  {
+   "id": 41,
+   "type": "WD14Tagger|pysssss",
+   "pos": [
+    1160,
+    440
+   ],
+   "size": [
+    340,
+    300
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      30
+     ],
+     "shape": 6
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WD14Tagger|pysssss"
+   },
+   "widgets_values": [
+    "wd-swinv2-tagger-v3",
+    0.35,
+    0.85,
+    true,
+    false,
+    "reaching towards viewer, arms raised in the air, standing on one leg, hands on own cheeks, looking to the side, pointing at viewer, own hands together, outstretched arms, hand on own chest, hand on own cheek, hands on own head, looking at viewer, hand to own mouth, outstretched arm, arms behind back, arms behind head, hands in pockets, hand on own face, hand on own head, hugging own legs, leaning forward, arm behind head, arm behind back, hand on own hip, fighting stance, crossed ankles, hand in pocket, clenched hands, hands together, stretched arms, legs together, arms at sides, hands on hips, facing viewer, clenched hand, indian style, leaning back, crossed legs, crossed arms, looking down, looking back, looking away, contrapposto, on one knee, arched back, spread legs, spread arms, hand on hip, pointing up, from behind, facing away, pigeon-toed, on stomach, peace sign, stretching, looking up, from above, from below, squatting, crouching, all fours, bent over, head rest, head tilt, from side, fist pump, standing, kneeling, knees up, leg lift, hands up, pointing, double v, reaching, sitting, on back, on side, legs up, knee up, arms up, hand up, walking, running, jumping, dancing, profile, wariza, leg up, arm up, waving, salute, midair, w arms, lying, seiza, v"
+   ],
+   "title": "Tags from image 2 (pose tags removed)"
+  },
+  {
+   "id": 42,
+   "type": "WD14Tagger|pysssss",
+   "pos": [
+    780,
+    40
+   ],
+   "size": [
+    340,
+    220
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      24
+     ],
+     "shape": 6
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WD14Tagger|pysssss"
+   },
+   "widgets_values": [
+    "wd-swinv2-tagger-v3",
+    0.35,
+    0.85,
+    true,
+    false,
+    ""
+   ],
+   "title": "Tags from image 1"
+  },
+  {
+   "id": 43,
+   "type": "RegexExtract",
+   "pos": [
+    780,
+    310
+   ],
+   "size": [
+    340,
+    262
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "link": 24,
+     "widget": {
+      "name": "string"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RegexExtract"
+   },
+   "widgets_values": [
+    "",
+    "(?:^|(?<=, ))(?:reaching\\ towards\\ viewer|arms\\ raised\\ in\\ the\\ air|standing\\ on\\ one\\ leg|hands\\ on\\ own\\ cheeks|looking\\ to\\ the\\ side|pointing\\ at\\ viewer|own\\ hands\\ together|outstretched\\ arms|hand\\ on\\ own\\ chest|hand\\ on\\ own\\ cheek|hands\\ on\\ own\\ head|looking\\ at\\ viewer|hand\\ to\\ own\\ mouth|outstretched\\ arm|arms\\ behind\\ back|arms\\ behind\\ head|hands\\ in\\ pockets|hand\\ on\\ own\\ face|hand\\ on\\ own\\ head|hugging\\ own\\ legs|leaning\\ forward|arm\\ behind\\ head|arm\\ behind\\ back|hand\\ on\\ own\\ hip|fighting\\ stance|crossed\\ ankles|hand\\ in\\ pocket|clenched\\ hands|hands\\ together|stretched\\ arms|legs\\ together|arms\\ at\\ sides|hands\\ on\\ hips|facing\\ viewer|clenched\\ hand|indian\\ style|leaning\\ back|crossed\\ legs|crossed\\ arms|looking\\ down|looking\\ back|looking\\ away|contrapposto|on\\ one\\ knee|arched\\ back|spread\\ legs|spread\\ arms|hand\\ on\\ hip|pointing\\ up|from\\ behind|facing\\ away|pigeon\\-toed|on\\ stomach|peace\\ sign|stretching|looking\\ up|from\\ above|from\\ below|squatting|crouching|all\\ fours|bent\\ over|head\\ rest|head\\ tilt|from\\ side|fist\\ pump|standing|kneeling|knees\\ up|leg\\ lift|hands\\ up|pointing|double\\ v|reaching|sitting|on\\ back|on\\ side|legs\\ up|knee\\ up|arms\\ up|hand\\ up|walking|running|jumping|dancing|profile|wariza|leg\\ up|arm\\ up|waving|salute|midair|w\\ arms|lying|seiza|v)(?=,|$)",
+    "All Matches",
+    true,
+    false,
+    false,
+    1
+   ],
+   "title": "Keep only pose tags"
+  },
+  {
+   "id": 44,
+   "type": "RegexReplace",
+   "pos": [
+    780,
+    622
+   ],
+   "size": [
+    340,
+    292
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "link": 25,
+     "widget": {
+      "name": "string"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RegexReplace"
+   },
+   "widgets_values": [
+    "",
+    "\\n",
+    ", ",
+    true,
+    false,
+    false,
+    0
+   ],
+   "title": "Join pose tags"
+  },
+  {
+   "id": 45,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1540,
+    40
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "masterpiece, best quality, safe, full body"
+   ],
+   "title": "Prompt start (add your own words here)"
+  },
+  {
+   "id": 46,
+   "type": "StringConcatenate",
+   "pos": [
+    1540,
+    210
+   ],
+   "size": [
+    300,
+    166
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 27,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": 28,
+     "widget": {
+      "name": "string_b"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "",
+    ", "
+   ],
+   "title": "+ pose tags"
+  },
+  {
+   "id": 47,
+   "type": "StringConcatenate",
+   "pos": [
+    1540,
+    426
+   ],
+   "size": [
+    300,
+    166
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 29,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": 30,
+     "widget": {
+      "name": "string_b"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "",
+    ", "
+   ],
+   "title": "+ look tags"
+  },
+  {
+   "id": 48,
+   "type": "PreviewAny",
+   "pos": [
+    1540,
+    642
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "Final prompt (what was actually used)"
+  },
+  {
+   "id": 50,
+   "type": "PrimitiveStringMultiline",
+   "title": "Your edited prompt (paste the Final prompt here, then edit)",
+   "pos": [
+    1540,
+    952
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 51,
+   "type": "ComfySwitchNode",
+   "title": "Use my edited prompt? (switch on = yes)",
+   "pos": [
+    1540,
+    1222
+   ],
+   "size": [
+    300,
+    78
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": null
+    },
+    {
+     "name": "on_false",
+     "type": "*",
+     "shape": 7,
+     "link": 31
+    },
+    {
+     "name": "on_true",
+     "type": "*",
+     "shape": 7,
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "*",
+     "slot_index": 0,
+     "links": [
+      33,
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ComfySwitchNode"
+   },
+   "widgets_values": [
+    false
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   20,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   22,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   22,
+   2,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   4,
+   21,
+   0,
+   23,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   23,
+   0,
+   24,
+   0,
+   "POSE_KEYPOINT"
+  ],
+  [
+   6,
+   24,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   1,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   26,
+   0,
+   27,
+   1,
+   "MODEL_PATCH"
+  ],
+  [
+   9,
+   24,
+   0,
+   27,
+   2,
+   "IMAGE"
+  ],
+  [
+   10,
+   27,
+   0,
+   28,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   21,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   32,
+   0,
+   34,
+   0,
+   "INT"
+  ],
+  [
+   13,
+   32,
+   1,
+   34,
+   1,
+   "INT"
+  ],
+  [
+   14,
+   2,
+   0,
+   4,
+   0,
+   "CLIP"
+  ],
+  [
+   15,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   16,
+   28,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   4,
+   0,
+   7,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   5,
+   0,
+   7,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   34,
+   0,
+   7,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   7,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   3,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   21,
+   0,
+   42,
+   0,
+   "IMAGE"
+  ],
+  [
+   24,
+   42,
+   0,
+   43,
+   0,
+   "STRING"
+  ],
+  [
+   25,
+   43,
+   0,
+   44,
+   0,
+   "STRING"
+  ],
+  [
+   26,
+   40,
+   0,
+   41,
+   0,
+   "IMAGE"
+  ],
+  [
+   27,
+   45,
+   0,
+   46,
+   0,
+   "STRING"
+  ],
+  [
+   28,
+   44,
+   0,
+   46,
+   1,
+   "STRING"
+  ],
+  [
+   29,
+   46,
+   0,
+   47,
+   0,
+   "STRING"
+  ],
+  [
+   30,
+   41,
+   0,
+   47,
+   1,
+   "STRING"
+  ],
+  [
+   31,
+   47,
+   0,
+   51,
+   1,
+   "STRING"
+  ],
+  [
+   32,
+   50,
+   0,
+   51,
+   2,
+   "STRING"
+  ],
+  [
+   33,
+   51,
+   0,
+   4,
+   1,
+   "*"
+  ],
+  [
+   34,
+   51,
+   0,
+   48,
+   0,
+   "*"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

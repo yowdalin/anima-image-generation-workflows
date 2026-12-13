@@ -1,0 +1,997 @@
+{
+ "last_node_id": 34,
+ "last_link_id": 22,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "anima-base-v1.0.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    160
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      14,
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "stable_diffusion",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    300
+   ],
+   "size": [
+    330,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    400
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "pose_example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 21,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    40,
+    800
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      4,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.6,
+    16
+   ]
+  },
+  {
+   "id": 22,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    400,
+    620
+   ],
+   "size": [
+    330,
+    98
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": null
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 2,
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "sdpose_wholebody_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 23,
+   "type": "SDPoseKeypointExtractor",
+   "pos": [
+    400,
+    760
+   ],
+   "size": [
+    330,
+    100
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 3
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "keypoints",
+     "type": "POSE_KEYPOINT",
+     "slot_index": 0,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDPoseKeypointExtractor"
+   },
+   "widgets_values": [
+    16
+   ]
+  },
+  {
+   "id": 24,
+   "type": "SDPoseDrawKeypoints",
+   "pos": [
+    400,
+    900
+   ],
+   "size": [
+    330,
+    250
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "keypoints",
+     "type": "POSE_KEYPOINT",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      6,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDPoseDrawKeypoints"
+   },
+   "widgets_values": [
+    true,
+    true,
+    true,
+    true,
+    4,
+    2,
+    0.5,
+    true
+   ]
+  },
+  {
+   "id": 25,
+   "type": "PreviewImage",
+   "pos": [
+    760,
+    860
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 6
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 26,
+   "type": "ModelPatchLoader",
+   "pos": [
+    400,
+    40
+   ],
+   "size": [
+    330,
+    58
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL_PATCH",
+     "type": "MODEL_PATCH",
+     "slot_index": 0,
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelPatchLoader"
+   },
+   "widgets_values": [
+    "anima-lllite-pose-1.safetensors"
+   ]
+  },
+  {
+   "id": 27,
+   "type": "AnimaLLLiteApply",
+   "pos": [
+    400,
+    140
+   ],
+   "size": [
+    330,
+    150
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 7
+    },
+    {
+     "name": "model_patch",
+     "type": "MODEL_PATCH",
+     "link": 8
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AnimaLLLiteApply"
+   },
+   "widgets_values": [
+    1.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": 28,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    400,
+    330
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "anima-turbo-lora-v0.2.safetensors",
+    1.0
+   ]
+  },
+  {
+   "id": 32,
+   "type": "GetImageSize",
+   "pos": [
+    400,
+    460
+   ],
+   "size": [
+    200,
+    90
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "slot_index": 2,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 34,
+   "type": "EmptyLatentImage",
+   "pos": [
+    760,
+    640
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 12,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 13,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    688,
+    912,
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "type": "CLIPTextEncode",
+   "pos": [
+    760,
+    40
+   ],
+   "size": [
+    440,
+    220
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "masterpiece, best quality, safe, 1girl, full body, standing on one leg, other knee bent backwards, arms stretched out wide to both sides, looking up, long bright pink hair, twin tails, green eyes, yellow raincoat, red rubber boots, simple white background"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode",
+   "pos": [
+    760,
+    300
+   ],
+   "size": [
+    440,
+    120
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, artist name, watermark, signature, text"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "KSampler",
+   "pos": [
+    1240,
+    40
+   ],
+   "size": [
+    320,
+    262
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    5,
+    "randomize",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 8,
+   "type": "VAEDecode",
+   "pos": [
+    1600,
+    40
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    1600,
+    130
+   ],
+   "size": [
+    480,
+    640
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "anima_pose"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "Note",
+   "pos": [
+    1240,
+    340
+   ],
+   "size": [
+    320,
+    420
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "POSE + CHARACTER\n\n1. Load Image (pose): a picture of the pose you want. A stick figure is drawn from it automatically (Preview: pose map).\n2. Prompt, in this order:\n   - quality tags: masterpiece, best quality, safe,\n   - who: 1girl / 1boy, full body\n   - THE POSE IN WORDS (required!) e.g. standing on one leg, arms stretched out wide\n   - THE CHARACTER: hair, eyes, clothes, colors\n   The pose control alone barely works: it needs the pose words. Together they match the pose well.\n3. Run. About 40 s per image at 0.6 megapixels.\n\nCharacter from an image: Anima has no image-reference input, so describe the character in the prompt. Send the image to Claude to get a ready-made description.\n\nPose missed? Change the seed and run again; results vary. Only use photos of real people with their permission."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   20,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   22,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   22,
+   2,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   4,
+   21,
+   0,
+   23,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   23,
+   0,
+   24,
+   0,
+   "POSE_KEYPOINT"
+  ],
+  [
+   6,
+   24,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   1,
+   0,
+   27,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   26,
+   0,
+   27,
+   1,
+   "MODEL_PATCH"
+  ],
+  [
+   9,
+   24,
+   0,
+   27,
+   2,
+   "IMAGE"
+  ],
+  [
+   10,
+   27,
+   0,
+   28,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   21,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   32,
+   0,
+   34,
+   0,
+   "INT"
+  ],
+  [
+   13,
+   32,
+   1,
+   34,
+   1,
+   "INT"
+  ],
+  [
+   14,
+   2,
+   0,
+   4,
+   0,
+   "CLIP"
+  ],
+  [
+   15,
+   2,
+   0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   16,
+   28,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   4,
+   0,
+   7,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   5,
+   0,
+   7,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   34,
+   0,
+   7,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   7,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   3,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

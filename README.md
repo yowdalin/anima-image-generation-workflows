@@ -1,0 +1,54 @@
+# Anima ComfyUI Workflows
+
+ComfyUI workflows for the [Anima](https://huggingface.co/circlestone-labs/Anima) anime image model, set up on a Mac (Apple Silicon, M4, 24 GB). Every workflow uses **Anima Base + the Turbo LoRA**, so images take 8 steps at CFG 1.
+
+| Workflow | What it does |
+|---|---|
+| `Anima Turbo.json` | Text to image |
+| `Anima Turbo - Image to Image.json` | Redraws one input image to follow a prompt |
+| `Anima Turbo - Batch Image to Image.json` | Same as above, for every image in `ComfyUI/input/img2img_batch/` |
+| `Anima - Pose + Character.json` | Copies the pose from an image (SDPose, then Anima LLLite pose control); you describe the character in the prompt |
+| `Anima - Pose + Auto-tag.json` | Pose from image 1; character, outfit and style from image 2, read automatically by the WD14 tagger. Shows the final prompt, and lets you edit it with a switch |
+
+## Setup
+
+1. Install [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (tested with 0.48.0).
+2. Download the models below into `ComfyUI/models/`.
+3. For the Auto-tag workflow, install the WD14 Tagger custom node:
+   ```bash
+   cd ComfyUI/custom_nodes
+   git clone https://github.com/pythongosssss/ComfyUI-WD14-Tagger.git
+   ../.venv/bin/pip install -r ComfyUI-WD14-Tagger/requirements.txt
+   ```
+   The tagger model (`wd-swinv2-tagger-v3`) downloads itself the first time it runs.
+4. Copy `workflows/*.json` to `ComfyUI/user/default/workflows/` and `example-inputs/*.png` to `ComfyUI/input/`.
+5. Start ComfyUI and open a workflow from the Workflows sidebar.
+
+### Models
+
+| File | Folder in `ComfyUI/models/` | Download |
+|---|---|---|
+| `anima-base-v1.0.safetensors` (3.9 GB) | `diffusion_models/` | [link](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors) |
+| `anima-turbo-lora-v0.2.safetensors` (142 MB) | `loras/` | [link](https://huggingface.co/circlestone-labs/Anima-Official-LoRAs/resolve/main/anima-turbo-lora-v0.2.safetensors) |
+| `qwen_3_06b_base.safetensors` | `text_encoders/` | [link](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors) |
+| `qwen_image_vae.safetensors` | `vae/` | [link](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors) |
+| `anima-lllite-pose-1.safetensors` (22 MB), pose workflows only | `model_patches/` | [Comfy-Org/Anima-LLLite](https://huggingface.co/Comfy-Org/Anima-LLLite) |
+| `sdpose_wholebody_fp16.safetensors`, pose workflows only | `checkpoints/` | [link](https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors) |
+
+Each model has its own license; see its Hugging Face page (Anima: [LICENSE.md](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md)).
+
+### Quick-start shortcut (macOS, zsh)
+
+Add this to `~/.zshrc`, then type `comfy` in a new terminal tab to start ComfyUI and open it in the browser:
+
+```bash
+alias comfy="cd ~/ComfyUI && .venv/bin/python main.py --auto-launch"
+```
+
+## Tips
+
+- **Pose control only works when the prompt also describes the pose** (e.g. "standing on one leg, arms stretched out"). The Auto-tag workflow does this for you by keeping the pose tags it finds in image 1.
+- **Edit the final prompt (Auto-tag):** run once, copy the text from *Final prompt*, paste it into *Your edited prompt*, change it, turn on *Use my edited prompt?*, and run again. To see the prompt without making an image, select the *Final prompt* node and use the play button ("Execute to selected output nodes").
+- Only use photos of real people with their permission.
+
+`example-inputs/` holds AI-generated test images, so every workflow runs right away.
